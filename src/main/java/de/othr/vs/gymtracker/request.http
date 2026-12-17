@@ -1,0 +1,73 @@
+
+### Trainingsplan erstellen
+POST http://localhost:8080/api/plans
+Content-Type: application/json
+
+{
+  "name": "Push Day",
+  "description": "Brust und Trizeps"
+}
+
+### Bankdrücken hinzufügen
+POST http://localhost:8080/api/plans/1/exercises
+Content-Type: application/json
+
+{
+  "name": "Bankdrücken",
+  "sets": 4,
+  "reps": 8,
+  "weight": 80
+}
+
+### Übungen abrufen
+GET http://localhost:8080/api/plans/1/exercises
+
+
+
+### Erstes Training
+POST http://localhost:8080/api/workouts
+Content-Type: application/json
+
+{
+  "exercise": "Bankdrücken",
+  "date": "2026-12-01",
+  "sets": 4,
+  "reps": 8,
+  "weight": 70
+}
+
+### Zweites Training
+POST http://localhost:8080/api/workouts
+Content-Type: application/json
+
+{
+  "exercise": "Bankdrücken",
+  "date": "2026-12-06",
+  "sets": 4,
+  "reps": 8,
+  "weight": 80
+}
+
+### Drittes Training
+POST http://localhost:8080/api/workouts
+Content-Type: application/json
+
+{
+  "exercise": "Bankdrücken",
+  "date": "2026-12-13",
+  "sets": 4,
+  "reps": 8,
+  "weight": 90
+}
+
+### Alle Trainings abrufen
+GET http://localhost:8080/api/workouts
+
+### Nach Übung filtern
+GET http://localhost:8080/api/workouts?exercise=Bankdr%C3%BCcken
+
+### Trainingsfortschritt abrufen
+GET http://localhost:8080/api/workouts/progress?exercise=Bankdr%C3%BCcken
+
+### Fehlerhafte Anfrage ohne Übung
+GET http://localhost:8080/api/workouts/progress
